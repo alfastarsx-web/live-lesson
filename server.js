@@ -683,7 +683,7 @@ app.post('/api/bepul-dars', async (req, res) => {
       const r = await fetch(`${base}/trial-requests/public`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-lesson-secret': process.env.LESSON_TOKEN_SECRET || '' },
-        body: JSON.stringify({ name, phone: phoneNumber, startsAt, manba: bepulManba(req), maqsad: String(req.body?.maqsad || '').slice(0, 20) || undefined }),
+        body: JSON.stringify({ name, phone: phoneNumber, startsAt, manba: bepulManba(req), maqsad: String(req.body?.maqsad || '').slice(0, 20) || undefined, til: req.body?.til === 'ru' ? 'ru' : undefined }),
         signal: AbortSignal.timeout(15000),
       });
       const d = await r.json().catch(() => ({}));
@@ -696,7 +696,7 @@ app.post('/api/bepul-dars', async (req, res) => {
     const r = await fetch(`${base}/leads`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, phoneNumber, formId: 'web-bepul-dars', note: 'Landing: bepul 1-1 sinov darsi' }),
+      body: JSON.stringify({ name, phoneNumber, formId: 'web-bepul-dars', note: req.body?.til === 'ru' ? 'Landing: bepul 1-1 sinov darsi · 🇷🇺 rus tilida' : 'Landing: bepul 1-1 sinov darsi' }),
       signal: AbortSignal.timeout(10000),
     });
     res.status(r.ok ? 201 : 502).json({ ok: r.ok });
