@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uz">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -447,7 +447,7 @@ body.bosqichda .hero,body.bosqichda main,body.bosqichda footer,body.bosqichda .p
           <div class="sh"><span>Lug‘at</span><span class="bar"><i data-w="55"></i></span><em>A2+</em></div>
           <div class="sh"><span>Grammatika</span><span class="bar"><i data-w="58"></i></span><em>B1</em></div>
         </div>
-        <div class="reja"><b>Reja: 3 oyda B1 gapirish</b>Haftada 2 dars · talaffuz va zamonlar · har kuni 10 daqiqa AI suhbat</div>
+        <div class="reja"><b>Reja: 3 oyda B1 gapirish</b>Haftada 3 dars · talaffuz va zamonlar · har kuni 10 daqiqa AI suhbat</div>
       </div>
     </div>
   </section>
@@ -763,7 +763,7 @@ body.bosqichda .hero,body.bosqichda main,body.bosqichda footer,body.bosqichda .p
       const ism = $('#vIsm').value.trim(); const tel = $('#vTel').value.replace(/[^\d+]/g, '');
       if (ism.length < 2) { $('#vXato').textContent = 'Ismingizni yozing'; return; }
       if (tel.replace(/\D/g, '').length < 9) { $('#vXato').textContent = 'Telefon raqamni to‘liq yozing'; return; }
-      body = { name: ism, phone: tel, startsAt: tanSoat.startsAt, meta: META_DAN, maqsad: MAQSAD || undefined };
+      body = { name: ism, phone: tel, startsAt: tanSoat.startsAt, meta: META_DAN, maqsad: MAQSAD || undefined, til: window.MT_LANG === 'ru' ? 'ru' : undefined };
     }
     band = true; b.disabled = true; b.innerHTML = 'Yuborilmoqda…';
     try {
@@ -1030,6 +1030,278 @@ body.bosqichda .hero,body.bosqichda main,body.bosqichda footer,body.bosqichda .p
     soroqT = setInterval(() => { if (!document.hidden) holatYukla(); }, 30000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) holatYukla(); });
   }
+})();
+</script>
+<script id="ru-i18n">
+/* Ruscha versiya (standart til — rus): sahifa matnlari va JS chizgan matnlar lug'at bo'yicha almashtiriladi.
+   Til tanlovi myteacher.uz bosh sahifasi bilan bir xil kalitda (myteacher_lang). UZ tanlansa — asl o'zbekcha matn. */
+(function(){
+  var LANG = 'ru';
+  try { var s = localStorage.getItem('myteacher_lang'); if (s === 'uz' || s === 'ru') LANG = s; } catch (e) {}
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'uz' || q === 'ru') { LANG = q; try { localStorage.setItem('myteacher_lang', q); } catch (e) {} }
+  window.MT_LANG = LANG;
+
+  var RU = {
+    'Bepul · yakkama-yakka · 45–60 daqiqa': 'Бесплатно · один на один · 45–60 минут',
+    'Ingliz tilida': 'Начните',
+    'gapirishni': 'говорить',
+    'bugun boshlang': 'по-английски уже сегодня',
+    'Jonli ustoz bilan birinchi darsingiz bepul. Darajangizni aniqlaymiz, xatolaringizni ko‘rsatamiz va sizga mos shaxsiy reja tuzamiz.': 'Первый урок с живым преподавателем — бесплатно. Определим ваш уровень, покажем ошибки и составим личный план.',
+    'Vaqtni tanlab yozilish': 'Выбрать время и записаться',
+    '45–60 daqiqalik to‘liq dars': 'Полноценный урок 45–60 минут',
+    'Karta shart emas': 'Карта не нужна',
+    'Hech qanday majburiyat yo‘q': 'Никаких обязательств',
+    'Ilova ichida video dars': 'Видеоурок прямо в приложении',
+    'Ustoz': 'Преподаватель',
+    'Darajangiz': 'Ваш уровень',
+    'Sinovdan keyin': 'После пробного урока',
+    'Shaxsiy reja tayyor ✓': 'Личный план готов ✓',
+    'o‘rtacha baho': 'средняя оценка',
+    'o‘tilgan jonli dars': 'проведённых живых уроков',
+    'faol ustoz': 'активных преподавателей',
+    '60 daq': '60 мин',
+    'har bir dars, yakkama-yakka': 'каждый урок, один на один',
+    'Tanish holatmi?': 'Знакомо?',
+    'Tushunasiz, lekin gapirishga kelganda — jimlik': 'Понимаете, но когда нужно говорить — тишина',
+    'Grammatika, ilovalar, videolar… Hammasi bor, faqat bitta narsa yetishmaydi: siz bilan gaplashadigan tirik odam.': 'Грамматика, приложения, видео… Всё есть, не хватает одного: живого человека, который будет с вами разговаривать.',
+    '😩 Kitob bilan yolg‘iz': '😩 Один на один с учебником',
+    '🤩 Ustoz bilan jonli': '🤩 Вживую с преподавателем',
+    'Xato qilishdan qo‘rqasiz': 'Боитесь ошибиться',
+    'Guruhda gapirish noqulay — hamma eshitib turibdi.': 'В группе говорить неловко — все слушают.',
+    '→ Yakkama-yakka: faqat siz va ustoz': '→ Один на один: только вы и преподаватель',
+    'Vaqt yo‘q': 'Нет времени',
+    'Markazga borish, yo‘l, qat’iy jadval — kun sig‘maydi.': 'Дорога в учебный центр, жёсткое расписание — в день не вмещается.',
+    '→ Uydan, telefoningizda, o‘zingiz tanlagan soatda': '→ Из дома, с телефона, в удобное вам время',
+    'O‘rganganlar unutiladi': 'Выученное забывается',
+    'Mashq bo‘lmasa, yangi so‘zlar bir haftada yo‘qoladi.': 'Без практики новые слова забываются за неделю.',
+    '→ Darslar orasida ilovada AI bilan mashq': '→ Между уроками — практика с AI в приложении',
+    'Qanday o‘tadi': 'Как это проходит',
+    'Uch qadam — va siz birinchi darsdasiz': 'Три шага — и вы на первом уроке',
+    '20 soniya': '20 секунд',
+    'Vaqtni tanlang': 'Выберите время',
+    'O‘zingizga qulay kun va soatni belgilang. 🟢 belgisi — shu soatda bo‘sh ustoz bor.': 'Отметьте удобный день и час. 🟢 — в это время есть свободный преподаватель.',
+    'Tasdiq': 'Подтверждение',
+    'Ustoz biriktiriladi': 'Назначаем преподавателя',
+    'Shu vaqtda bo‘sh ustozlardan biri darsingizni oladi — sizga bildirishnoma keladi.': 'Один из свободных в это время преподавателей возьмёт ваш урок — вам придёт уведомление.',
+    '45–60 daqiqa': '45–60 минут',
+    'Jonli dars': 'Живой урок',
+    'Dars vaqtida ilovadagi Kurslar bo‘limida “Darsga kirish” tugmasi yonadi. Bosasiz — ustoz bilan darsdasiz.': 'Во время урока в разделе «Курсы» приложения загорится кнопка «Войти на урок». Нажимаете — и вы на уроке.',
+    'Darsdan keyin qo‘lingizda': 'После урока у вас будет',
+    'Aniq holat va aniq yo‘l': 'Понятная картина и понятный путь',
+    'Haqiqiy darajangiz': 'Ваш реальный уровень',
+    'Gapirish, tinglash va lug‘at bo‘yicha — test emas, suhbat orqali.': 'Разговор, аудирование и словарный запас — не тест, а живая беседа.',
+    'Xatolaringiz xaritasi': 'Карта ваших ошибок',
+    'Qaysi xatolar takrorlanadi va ularni qanday yopish kerak.': 'Какие ошибки повторяются и как их закрыть.',
+    'Shaxsiy reja': 'Личный план',
+    'Maqsadingizga — suhbat, ish yoki IELTS/CEFR — mos darslar tartibi.': 'Порядок уроков под вашу цель — разговорный, работа или IELTS/CEFR.',
+    'namuna': 'пример',
+    'Sinov darsi hisoboti': 'Отчёт о пробном уроке',
+    'Sizning darajangiz: A2+': 'Ваш уровень: A2+',
+    'Gapirish': 'Говорение',
+    'Tinglash': 'Аудирование',
+    'Lug‘at': 'Словарь',
+    'Grammatika': 'Грамматика',
+    'Reja: 3 oyda B1 gapirish': 'План: разговорный B1 за 3 месяца',
+    'Haftada 3 dars · talaffuz va zamonlar · har kuni 10 daqiqa AI suhbat': '3 урока в неделю · произношение и времена · 10 минут AI-разговора каждый день',
+    'Ustozlar': 'Преподаватели',
+    'Tasodifiy odam emas — tanlangan ustoz': 'Не случайный человек — отобранный преподаватель',
+    'Har bir ustoz til darajasi bo‘yicha tekshiriladi va MyTeacher akademiyasidan o‘tadi. O‘quvchilar bahosi ularning reytingini belgilaydi.': 'Каждого преподавателя проверяем по уровню языка, и он проходит академию MyTeacher. Рейтинг определяют оценки учеников.',
+    'Speaking ustozlari': 'Преподаватели разговорного',
+    'Kamida B2 · IELTS 6.0–6.5 dan yuqori': 'Не ниже B2 · IELTS выше 6.0–6.5',
+    'IELTS / CEFR ustozlari': 'Преподаватели IELTS / CEFR',
+    'C1 · IELTS 7.5+, sertifikat tasdiqlangan': 'C1 · IELTS 7.5+, сертификат подтверждён',
+    'MyTeacher akademiyasi': 'Академия MyTeacher',
+    'Dars metodikasi va test — o‘tmagan ustoz dars bermaydi': 'Методика и тест — без них преподаватель уроки не ведёт',
+    'Har darsdan keyin baho': 'Оценка после каждого урока',
+    'Siz qo‘ygan yulduzlar ustozning o‘rnini belgilaydi': 'Ваши звёзды определяют место преподавателя в рейтинге',
+    'Taqqoslang': 'Сравните',
+    'Nega aynan MyTeacher': 'Почему именно MyTeacher',
+    'Guruh kursi': 'Групповой курс',
+    'Repetitor': 'Репетитор',
+    'Yakkama-yakka': 'Один на один',
+    'Uydan, telefonda': 'Из дома, с телефона',
+    'ba’zan': 'иногда',
+    'Vaqtni o‘zingiz tanlaysiz': 'Время выбираете сами',
+    'Darslar orasida AI mashq': 'AI-практика между уроками',
+    'Ustozni baholash va almashtirish': 'Оценка и смена преподавателя',
+    'Birinchi dars': 'Первый урок',
+    'pullik': 'платный',
+    'bepul': 'бесплатно',
+    'Narx — haftada necha marta o‘qishingizga qarab': 'Цена — зависит от того, сколько раз в неделю вы занимаетесь',
+    'Hech qanday yashirin to‘lov yo‘q. Sinov darsidan keyin davom etish — faqat sizning qaroringiz.': 'Никаких скрытых платежей. Продолжать ли после пробного урока — решаете только вы.',
+    'so‘mdan / oyiga': 'сум / в месяц',
+    'Haftada 3 marta · oyiga 12 dars.': '3 раза в неделю · 12 уроков в месяц.',
+    'Haftada 6 marta — 1 600 000 so‘m/oy.': '6 раз в неделю — 1 600 000 сум/мес.',
+    'Savollar': 'Вопросы',
+    'Ko‘p so‘raladi': 'Часто спрашивают',
+    'Sinov darsi haqiqatan bepulmi?': 'Пробный урок правда бесплатный?',
+    'Ha. 45–60 daqiqalik birinchi dars to‘liq bepul, karta ma’lumoti so‘ralmaydi. Davom etish-etmaslikni darsdan keyin o‘zingiz hal qilasiz.': 'Да. Первый урок на 45–60 минут полностью бесплатный, данные карты не нужны. Продолжать или нет — решаете сами после урока.',
+    'Bu shunchaki 15 daqiqalik sotuv suhbati emasmi?': 'Это не 15-минутный разговор-продажа?',
+    'Yo‘q. Sinov darsi 45–60 daqiqa davom etadigan to‘liq dars: ustoz siz bilan ingliz tilida gaplashadi, darajangizni aniqlaydi, xatolaringizni ko‘rsatadi va shaxsiy reja tuzadi. Qisqa tanishuv yoki reklama suhbati emas. Davom etish-etmaslikni darsdan keyin o‘zingiz hal qilasiz.': 'Нет. Пробный урок — полноценное занятие на 45–60 минут: преподаватель говорит с вами по-английски, определяет уровень, показывает ошибки и составляет личный план. Это не короткое знакомство и не рекламная беседа. Продолжать или нет — решаете сами.',
+    'Darajam juda past, nol bo‘lsa-chi?': 'А если мой уровень совсем нулевой?',
+    'Muammo emas. Ustoz darsni darajangizga moslab olib boradi — kerak bo‘lsa, o‘zbek tilida tushuntiradi. Sinov darsining maqsadi aynan boshlang‘ich nuqtani topish.': 'Не проблема. Преподаватель подстроит урок под ваш уровень и объяснит простыми словами. Цель пробного урока — как раз найти стартовую точку.',
+    'Nima kerak bo‘ladi?': 'Что понадобится?',
+    'Telefon, internet va 45–60 daqiqa tinch joy. Dars MyTeacher ilovasi ichida bo‘ladi — boshqa dastur (Zoom va h.k.) kerak emas.': 'Телефон, интернет и 45–60 минут в тихом месте. Урок проходит в приложении MyTeacher — Zoom и другие программы не нужны.',
+    'Ustozni kim tanlaydi?': 'Кто выбирает преподавателя?',
+    'Siz tanlagan soatda bo‘sh bo‘lgan tekshirilgan ustozlarga so‘rov boradi — birinchi qabul qilgan ustoz darsingizni oladi va sizga xabar keladi.': 'Запрос уходит проверенным преподавателям, свободным в выбранное вами время — первый принявший берёт урок, и вам приходит уведомление.',
+    'Sinovdan keyin majbur bo‘lamanmi?': 'После пробного урока я что-то обязан?',
+    'Yo‘q. Dars yoqsa — haftada necha marta o‘qishni tanlab davom etasiz. Yoqmasa — hech narsa to‘lamaysiz.': 'Нет. Понравится — выберете, сколько раз в неделю заниматься. Не понравится — ничего не платите.',
+    'Bugun yozilganlar uchun': 'Для тех, кто записывается сегодня',
+    'Birinchi gapingizni ingliz tilida aytishga tayyormisiz?': 'Готовы сказать первую фразу по-английски?',
+    'Qulay vaqtni tanlang — shu soatda bo‘sh ustoz darsingizni oladi.': 'Выберите удобное время — свободный в этот час преподаватель возьмёт ваш урок.',
+    'Hozircha faqat ilova kerakmi?': 'Пока нужно только приложение?',
+    'Ilovani yuklab olish': 'Скачать приложение',
+    '© MyTeacher · Birinchi dars bepul · 45–60 daqiqa · yakkama-yakka': '© MyTeacher · Первый урок бесплатно · 45–60 минут · один на один',
+    'Siz ro‘yxatdasiz!': 'Вы записаны!',
+    'Tushunarli': 'Понятно',
+    'Qachon qulay?': 'Когда вам удобно?',
+    'Bepul sinov darsi · 45–60 daqiqa ·': 'Бесплатный пробный урок · 45–60 минут ·',
+    '— bo‘sh ustoz bor': '— есть свободный преподаватель',
+    'Bo‘sh vaqtlar yuklanmoqda…': 'Загружаем свободное время…',
+    'Soatni tanlang': 'Выберите время',
+    'Yopish': 'Закрыть',
+    'Kun': 'День',
+    'Soat': 'Время',
+    'Ismingiz': 'Ваше имя',
+    'Telefonda jonli ingliz tili darsida gaplashayotgan qiz': 'Девушка разговаривает на живом уроке английского по телефону',
+    'Sinov darsidan keyingi hisobot namunasi': 'Пример отчёта после пробного урока',
+    'iPhone uchun': 'для iPhone',
+    'Android uchun': 'для Android',
+    'Ismingizni yozing': 'Напишите ваше имя',
+    'Telefon raqamni to‘liq yozing': 'Введите номер телефона полностью',
+    'Yuborib bo‘lmadi, qayta urinib ko‘ring': 'Не удалось отправить, попробуйте ещё раз',
+    'Yuborib bo‘lmadi': 'Не удалось отправить',
+    'Dars boshlanmoqda — tugmani bosing.': 'Урок начинается — нажмите кнопку.',
+    'Endi nima bo‘ladi?': 'Что дальше?',
+    'Hozir': 'Сейчас',
+    'So‘rovingiz qabul qilindi. Ustoz biriktirilishi bilan bildirishnoma keladi.': 'Заявка принята. Как только назначим преподавателя, придёт уведомление.',
+    'So‘rovingiz qabul qilindi. Ustoz biriktirilgach, u sizga qo‘ng‘iroq qiladi — ismi ilovadagi': 'Заявка принята. После назначения преподаватель позвонит вам — его имя также появится в приложении в разделе',
+    'Kurslar': '«Курсы»',
+    'bo‘limida ham chiqadi.': '.',
+    'Yana eslatma: 15 daqiqa qoldi, quloqchinni taqing.': 'Ещё одно напоминание: осталось 15 минут, наденьте наушники.',
+    'Shu': 'В этом разделе',
+    'bo‘limida': '',
+    '“Darsga kirish”': '«Войти на урок»',
+    'tugmasi yonadi — bosasiz, xolos.': 'загорится кнопка — просто нажмите её.',
+    'MyTeacher ilovasida': 'В приложении MyTeacher откройте раздел',
+    'bo‘limini oching —': '—',
+    'tugmasi yonib turadi.': 'кнопка уже будет гореть.',
+    'Sertifikatli ustoz': 'Сертифицированный преподаватель',
+    'Bepul sinov darsi': 'Бесплатный пробный урок',
+    'Ustoz tanlanmoqda': 'Подбираем преподавателя',
+    'Tanlagan vaqtingizda bo‘sh ustozlarga so‘rov ketdi.': 'Запрос отправлен преподавателям, свободным в выбранное время.',
+    'Ustozingiz tayyor! 🎉': 'Ваш преподаватель готов! 🎉',
+    'Darsga kiring — ustoz ham shu daqiqalarda qo‘shiladi': 'Входите на урок — преподаватель подключится в эти минуты',
+    'Sinov darsi o‘tdi': 'Пробный урок прошёл',
+    'Birinchi qadam tashlandi! 🎉': 'Первый шаг сделан! 🎉',
+    'Sinov darsi': 'Пробный урок',
+    'Darsga ulgurmadingizmi?': 'Не успели на урок?',
+    'Hech gap emas — boshqa qulay vaqtni tanlang.': 'Ничего страшного — выберите другое удобное время.',
+    'Darslaringiz davom etmoqda 💪': 'Ваши уроки продолжаются 💪',
+    'Ustozingiz bilan o‘qishni davom ettiryapsiz.': 'Вы продолжаете заниматься с преподавателем.',
+    'Tushunarli tushuntirdi': 'Понятно объяснял(а)',
+    'Ko‘p gapirtirdi': 'Давал(а) много говорить',
+    'Samimiy va do‘stona': 'Искренне и дружелюбно',
+    'Xatolarimni ko‘rsatdi': 'Показал(а) мои ошибки',
+    'Ovoz yoki aloqa yomon': 'Плохой звук или связь',
+    'Juda tez gapirdi': 'Говорил(а) слишком быстро',
+    'Qiziq bo‘lmadi': 'Было неинтересно',
+    'Kech qoldi': 'Опоздал(а)',
+    'Yana nima deysiz? (ixtiyoriy)': 'Что ещё скажете? (необязательно)',
+    'Darsga kirib bo‘lmadi': 'Не удалось войти на урок',
+    'Darsga kirib bo‘lmadi, qayta urinib ko‘ring': 'Не удалось войти на урок, попробуйте ещё раз',
+    '▶ Darsga kirish': '▶ Войти на урок',
+    'Bugun': 'Сегодня',
+    'Ertaga': 'Завтра',
+    'Yak': 'Вс', 'Du': 'Пн', 'Se': 'Вт', 'Ch': 'Ср', 'Pa': 'Чт', 'Ju': 'Пт', 'Sh': 'Сб',
+    'haftada': 'в неделю'
+  };
+  var OY = { yanvar: 'января', fevral: 'февраля', mart: 'марта', aprel: 'апреля', may: 'мая', iyun: 'июня', iyul: 'июля', avgust: 'августа', sentabr: 'сентября', oktabr: 'октября', noyabr: 'ноября', dekabr: 'декабря',
+             yan: 'янв', fev: 'фев', mar: 'мар', apr: 'апр', iyu: 'июн', avg: 'авг', sen: 'сен', okt: 'окт', noy: 'ноя', dek: 'дек' };
+  var kunRu = function (k) {
+    if (k === 'Bugun' || k === 'bugun') return k === 'bugun' ? 'сегодня' : 'Сегодня';
+    if (k === 'Ertaga' || k === 'ertaga') return k === 'ertaga' ? 'завтра' : 'Завтра';
+    var m = /^(\d+)-([a-z]+)$/.exec(k); return m && OY[m[2]] ? m[1] + ' ' + OY[m[2]] : k;
+  };
+  var KUN = '(Bugun|Ertaga|bugun|ertaga|\\d+-[a-z]+)';
+  var QOIDA = [
+    [new RegExp('^' + KUN + '$'), function (m) { return kunRu(m[1]); }],
+    [new RegExp('^' + KUN + ', (\\d\\d:\\d\\d)$'), function (m) { return kunRu(m[1]) + ', ' + m[2]; }],
+    [new RegExp('^' + KUN + ', soat (\\d\\d:\\d\\d) da · 45–60 daqiqa$'), function (m) { return kunRu(m[1]) + ', в ' + m[2] + ' · 45–60 минут'; }],
+    [new RegExp('^(.+) — albatta qatnashaman$'), function (m) { return tr(m[1]) + ' — обязательно приду'; }],
+    [new RegExp('^(.+) — siz yozildingiz!$'), function (m) { return tr(m[1]) + ' — вы записаны!'; }],
+    [new RegExp('^Eslatma keladi: ' + KUN + ' (\\d\\d:\\d\\d) da va (\\d\\d:\\d\\d) da \\(15 daqiqa oldin\\)\\.$'), function (m) { return 'Напомним: ' + kunRu(m[1]) + ' в ' + m[2] + ' и в ' + m[3] + ' (за 15 минут).'; }],
+    [/^Soat (\d\d:\d\d) da \(15 daqiqa oldin\) yana eslatamiz\.$/, function (m) { return 'В ' + m[1] + ' (за 15 минут) напомним ещё раз.'; }],
+    [/^Dars yaqin — “Darsga kirish” tugmasi soat (\d\d:\d\d) da yonadi\.$/, function (m) { return 'Урок скоро — кнопка «Войти на урок» загорится в ' + m[1] + '.'; }],
+    [/^Eslatma: “Sinov darsingiz soat (\d\d:\d\d) da”\.$/, function (m) { return 'Напоминание: «Ваш пробный урок в ' + m[1] + '».'; }],
+    [/^Salom, (.+) 👋$/, function (m) { return 'Здравствуйте, ' + m[1] + ' 👋'; }],
+    [/^(.+) bilan birinchi darsingiz yakunlandi\.$/, function (m) { return 'Ваш первый урок с преподавателем ' + m[1] + ' завершён.'; }],
+    [/^(\d+) yulduz$/, function (m) { return m[1] + ' ★'; }],
+    [/^(\d+) ta baho$/, function (m) { return m[1] + ' оценок'; }],
+    [/^(\d+)-([a-z]{3})$/, function (m) { return OY[m[2]] ? m[1] + ' ' + OY[m[2]] : m[0]; }],
+    [/^so‘m \/ oy · (\d+) dars$/, function (m) { return 'сум / мес · ' + m[1] + ' уроков'; }]
+  ];
+  function tr(t) {
+    if (Object.prototype.hasOwnProperty.call(RU, t)) return RU[t];
+    for (var i = 0; i < QOIDA.length; i++) { var m = QOIDA[i][0].exec(t); if (m) return QOIDA[i][1](m); }
+    return null;
+  }
+  function matn(node) {
+    var v = node.nodeValue; if (!v || !/[A-Za-z‘’ʻ]/.test(v)) return;
+    var t = v.replace(/\s+/g, ' ').trim(); if (!t) return;
+    var r = tr(t); if (r == null || r === t) return;
+    var bosh = /^\s/.test(v) ? ' ' : '', oxir = /\s$/.test(v) ? ' ' : '';
+    node.nodeValue = bosh + r + oxir;
+  }
+  var ATR = ['placeholder', 'aria-label', 'title', 'alt'];
+  function element(el) {
+    for (var i = 0; i < ATR.length; i++) { var a = el.getAttribute && el.getAttribute(ATR[i]); if (a) { var r = tr(a.trim()); if (r != null) el.setAttribute(ATR[i], r); } }
+  }
+  function yur(root) {
+    if (root.nodeType === 3) return matn(root);
+    if (root.nodeType !== 1 || root.tagName === 'SCRIPT' || root.tagName === 'STYLE') return;
+    element(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null);
+    var n; while ((n = w.nextNode())) { if (n.nodeType === 3) { var p = n.parentNode; if (p && (p.tagName === 'SCRIPT' || p.tagName === 'STYLE')) continue; matn(n); } else element(n); }
+  }
+
+  function tugma() {
+    var b = document.createElement('div');
+    b.className = 'til-tanlov';
+    b.innerHTML = '<button type="button" data-l="ru">RU</button><button type="button" data-l="uz">UZ</button>';
+    b.querySelector('[data-l="' + LANG + '"]').setAttribute('aria-pressed', 'true');
+    b.addEventListener('click', function (e) {
+      var l = e.target && e.target.getAttribute('data-l'); if (!l || l === LANG) return;
+      try { localStorage.setItem('myteacher_lang', l); } catch (x) {}
+      var u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.toString();
+    });
+    var st = document.createElement('style');
+    st.textContent = '.til-tanlov{position:fixed;top:12px;right:12px;z-index:80;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(10,22,40,.18)}' +
+      '.til-tanlov button{border:0;background:transparent;font:700 12px Manrope,system-ui,sans-serif;color:#0A1628;padding:5px 10px;border-radius:999px;cursor:pointer}' +
+      '.til-tanlov button[aria-pressed=true]{background:#0A1628;color:#fff}';
+    document.head.appendChild(st);
+    document.body.appendChild(b);
+  }
+
+  function boshla() {
+    tugma();
+    if (LANG !== 'ru') return;
+    document.documentElement.lang = 'ru';
+    document.title = 'Бесплатный пробный урок 1-на-1 — MyTeacher';
+    var d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute('content', 'Начните говорить по-английски с преподавателем один на один. Бесплатный пробный урок 45–60 минут: определим уровень и составим личный план.');
+    yur(document.body);
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (m.type === 'characterData') matn(m.target);
+        else if (m.type === 'attributes') element(m.target);
+        else for (var j = 0; j < m.addedNodes.length; j++) yur(m.addedNodes[j]);
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATR });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boshla); else boshla();
 })();
 </script>
 </body>
